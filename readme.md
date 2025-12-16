@@ -96,9 +96,7 @@ This project is part of a portfolio and is provided for educational and demonstr
 ## 👾 Assets
 - **Kenney** - [Space Shooter Redux sprite pack](https://kenney.nl/assets/space-shooter-redux)
 - **David Renda (Fesliyan Studios)** - Music tracks:
-    - [8 Bit Retro Funk](https://www.fesliyanstudios.com)
-    - [Boss Time](https://www.fesliyanstudios.com)
-
-
+    - [8 Bit Retro Funk](https://www.fesliyanstudios.com) - David Renda
+    - [Boss Time](https://www.fesliyanstudios.com) - David Renda
 
 ---
