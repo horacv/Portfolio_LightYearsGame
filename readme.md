@@ -12,7 +12,7 @@ This project was built as part of the [Complete Game Development Series](https:/
 
 The technologies that I implemented as a part of the course are:
 
-- **[SFML](https://github.com/SFML/SFML)**: 2D Graphics rendering and window management
+- **[SFML](https://github.com/SFML/SFML)**: 2D Graphics rendering, input, and window management
 - **[Box2D v2](https://github.com/erincatto/box2d)** Collision detection and overlap queries
 - **[CMake](https://cmake.org/)** Cross-platform build system
 
