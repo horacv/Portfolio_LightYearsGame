@@ -1,0 +1,11 @@
+﻿# Build Directory
+build
+# Local only generated data
+.idea
+
+# Config file copied and modified by CMAKE
+LightYearsGame/include/config.h
+LightYearsGame/assets/SpaceShooterRedux/PNG/.DS_Store
+
+# FMOD Project
+LightYears_FMOD

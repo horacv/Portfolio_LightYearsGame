@@ -1,0 +1,22 @@
+#ifndef LY_CONFIG_H
+#define LY_CONFIG_H
+
+#include <string>
+
+using namespace std;
+
+inline string GetAssetsDirectory()
+{
+#ifdef NDEBUG //release build
+    return "@ASSETS_FOLDER_NAME@/";
+#else
+    return "@ASSETS_SOURCE_DIR@/";
+#endif
+}
+
+inline string GetScriptsDirectory()
+{
+    return GetAssetsDirectory() + "@SCRIPTS_FOLDER_NAME@/";
+}
+
+#endif
