@@ -11,6 +11,11 @@ if(WIN32)
     target_compile_definitions(lua PRIVATE LUA_BUILD_AS_DLL)
 endif()
 
+# Link math library on LINUX
+if(LINUX)
+    target_link_libraries(lua PUBLIC m)
+endif()
+
 # Lua interpreter (lua.exe) LUA_SOURCES + lua.c
 add_executable(lua_interpreter "src/lua.c" ${LUA_SOURCES})
 target_link_libraries(lua_interpreter PRIVATE lua)

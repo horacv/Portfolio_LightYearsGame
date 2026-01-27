@@ -3,6 +3,18 @@ build
 # Local only generated data
 .idea
 
+*cmake_install.cmake
+*Makefile
+*CMakeFiles
+
+# Binaries
+*.exe
+*.dll
+*.lib
+*.a
+*.so
+*.dylib
+
 # Config file copied and modified by CMAKE
 LightYearsGame/include/config.h
 LightYearsGame/assets/SpaceShooterRedux/PNG/.DS_Store

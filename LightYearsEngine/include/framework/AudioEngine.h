@@ -55,7 +55,7 @@ namespace ly
 
     private:
         static Unique<AudioEngine> sInstance;
-        StudioSystem* StudioSystem;
+        StudioSystem* mStudioSystem;
         unsigned int mWindowWidth;
         unsigned int mWindowHeight;
         bool bIsInitialized;

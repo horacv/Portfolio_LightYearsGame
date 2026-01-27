@@ -89,12 +89,12 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(${LIB_BOX2D})
 
-# Fetch library: Box2D
+# Fetch library: Sol2
 set(LIB_SOL Sol)
 FetchContent_Declare(
         ${LIB_SOL}
         GIT_REPOSITORY https://github.com/ThePhD/sol2
-        GIT_TAG v3.3.1
+        GIT_TAG v3.5.0
         GIT_SHALLOW FALSE # Enforce downloading all dependencies to other libraries
 )
 FetchContent_MakeAvailable(${LIB_SOL})
@@ -108,6 +108,21 @@ function(CopyLibraryToTarget LIB_NAME TARGET_NAME)
             $<TARGET_FILE:${LIB_NAME}>
             $<TARGET_FILE_DIR:${TARGET_NAME}>
     )
+
+    # On Linux, also copy versioned library files (libfmod.so.14) if they exist
+    if(LINUX)
+        get_target_property(LIB_LOCATION ${LIB_NAME} IMPORTED_LOCATION)
+        if(LIB_LOCATION)
+            # For imported targets, use a shell script to copy all related .so files with symlinks
+            get_filename_component(LIB_DIR ${LIB_LOCATION} DIRECTORY)
+            get_filename_component(LIB_NAME_ONLY ${LIB_LOCATION} NAME_WE)
+            add_custom_command(
+                    TARGET ${TARGET_NAME}
+                    POST_BUILD
+                    COMMAND sh -c "cp -P ${LIB_DIR}/${LIB_NAME_ONLY}.so* $<TARGET_FILE_DIR:${TARGET_NAME}>/ || :"
+            )
+        endif()
+    endif()
 endfunction()
 
 # Link & Copy Library: SFML

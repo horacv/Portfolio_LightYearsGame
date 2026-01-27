@@ -1,6 +1,6 @@
 # Set the game as executable
 add_executable(${GAME_TARGET_NAME}
-        Game.h
+        game.h
         include/UI/GameplayHUD.h
         include/UI/MainMenuHUD.h
         include/VFX/Explosion.h
@@ -30,7 +30,7 @@ add_executable(${GAME_TARGET_NAME}
         include/enemy/Boss.h
         include/gameplay/BossStage.h
 
-        Game.cpp
+        game.cpp
         src/UI/GameplayHUD.cpp
         src/UI/MainMenuHUD.cpp
         src/VFX/Explosion.cpp
@@ -63,6 +63,14 @@ add_executable(${GAME_TARGET_NAME}
 
 # Include the header files directory
 target_include_directories(${GAME_TARGET_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+
+# Set RPATH for Linux to find shared libraries in the executable's directory
+if(LINUX)
+    set_target_properties(${GAME_TARGET_NAME} PROPERTIES
+        BUILD_RPATH "$ORIGIN"
+        INSTALL_RPATH "$ORIGIN"
+    )
+endif()
 
 # Link Library: GAME ENGINE
 target_link_libraries(${GAME_TARGET_NAME} PUBLIC ${ENGINE_TARGET_NAME})

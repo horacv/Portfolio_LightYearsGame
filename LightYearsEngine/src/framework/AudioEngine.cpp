@@ -7,7 +7,7 @@ namespace ly
     Unique<AudioEngine> AudioEngine::sInstance(nullptr);
 
     AudioEngine::AudioEngine()
-    : StudioSystem(nullptr)
+    : mStudioSystem(nullptr)
     , mWindowWidth(0)
     , mWindowHeight(0)
     , bIsInitialized(false)
@@ -33,7 +33,7 @@ namespace ly
         if (IsInitialized()) { return true; } // Already Initialized
 
         AudioEngine& audioEngine = Get();
-        if (StudioSystem::create(&audioEngine.StudioSystem) != FMOD_OK) { return false; }
+        if (StudioSystem::create(&audioEngine.mStudioSystem) != FMOD_OK) { return false; }
 
         constexpr int maxChannels = 64;
         FMOD_STUDIO_INITFLAGS studio_init_flags = FMOD_STUDIO_INIT_NORMAL;
@@ -45,7 +45,7 @@ namespace ly
 #endif
 
         // INIT
-        if (audioEngine.StudioSystem->initialize(maxChannels,studio_init_flags, init_flags,nullptr) != FMOD_OK) { return false; }
+        if (audioEngine.mStudioSystem->initialize(maxChannels,studio_init_flags, init_flags,nullptr) != FMOD_OK) { return false; }
         audioEngine.bIsInitialized = true;
 
         // LISTENER
@@ -55,7 +55,7 @@ namespace ly
         listenerAttributes.forward = { 0.0f, 0.0f, 1.0f };
         listenerAttributes.up = { 0.0f, 1.0f, 0.0f };
         listenerAttributes.position = FMOD_VECTOR(attenuationPosition.x, attenuationPosition.y, -static_cast<float>(audioEngine.mWindowWidth));
-        audioEngine.StudioSystem->setListenerAttributes(0, &listenerAttributes, &attenuationPosition);
+        audioEngine.mStudioSystem->setListenerAttributes(0, &listenerAttributes, &attenuationPosition);
 
         // MASTER AND STRINGS BANK
         audioEngine.bAreMainBanksLoaded = LoadSoundBank(audioEngine.mMasterBankFile) && LoadSoundBank(audioEngine.mMasterStringsBankFile);
@@ -65,10 +65,10 @@ namespace ly
 
     void AudioEngine::Terminate()
     {
-        if (AudioEngine& audioEngine = Get(); audioEngine.StudioSystem->isValid())
+        if (AudioEngine& audioEngine = Get(); audioEngine.mStudioSystem->isValid())
         {
-            audioEngine.StudioSystem->release();
-            audioEngine.StudioSystem = nullptr;
+            audioEngine.mStudioSystem->release();
+            audioEngine.mStudioSystem = nullptr;
 #if WIN32 // Refer to: https://www.fmod.com/docs/2.03/api/platforms-win.html#com
             //CoUninitialize();
 #endif
@@ -95,22 +95,22 @@ namespace ly
     bool AudioEngine::IsInitialized()
     {
         const AudioEngine& audioEngine = Get();
-        return audioEngine.StudioSystem && audioEngine.StudioSystem->isValid() && audioEngine.bAreMainBanksLoaded;
+        return audioEngine.mStudioSystem && audioEngine.mStudioSystem->isValid() && audioEngine.bAreMainBanksLoaded;
     }
 
     void AudioEngine::Update()
     {
         if (!IsInitialized()) { return; }
-        Get().StudioSystem->update();
+        Get().mStudioSystem->update();
     }
 
     bool AudioEngine::LoadSoundBank(const std::string& filePath, AudioBank*& outBankPtr)
     {
         const AudioEngine& audioEngine = Get();
-        if (!audioEngine.StudioSystem->isValid()) { return false; }
+        if (!audioEngine.mStudioSystem->isValid()) { return false; }
 
         const std::string fullBankPath = audioEngine.mSoundBankRootDirectory + filePath;
-        const FMOD_RESULT Result = audioEngine.StudioSystem->loadBankFile(fullBankPath.c_str(),
+        const FMOD_RESULT Result = audioEngine.mStudioSystem->loadBankFile(fullBankPath.c_str(),
             FMOD_STUDIO_LOAD_BANK_NORMAL, &outBankPtr);
 
         return Result == FMOD_OK;
@@ -129,7 +129,7 @@ namespace ly
         AudioDescription* description = nullptr;
         AudioInstance* instance = nullptr;
 
-        if (Get().StudioSystem->getEvent(studioPath.c_str(), &description) == FMOD_OK)
+        if (Get().mStudioSystem->getEvent(studioPath.c_str(), &description) == FMOD_OK)
         {
             description->createInstance(&instance);
 
@@ -177,7 +177,7 @@ namespace ly
         if (!IsInitialized()) { return false; }
 
         AudioBus* bus = nullptr;
-        if (Get().StudioSystem->getBus(studioPath.c_str(), &bus) != FMOD_OK)
+        if (Get().mStudioSystem->getBus(studioPath.c_str(), &bus) != FMOD_OK)
         {
             return false;
         }
@@ -193,7 +193,7 @@ namespace ly
         if (!IsInitialized()) { return false; }
 
         AudioBus* bus = nullptr;
-        if (Get().StudioSystem->getBus(studioPath.c_str(), &bus) != FMOD_OK)
+        if (Get().mStudioSystem->getBus(studioPath.c_str(), &bus) != FMOD_OK)
         {
             return false;
         }
@@ -206,7 +206,7 @@ namespace ly
     {
         if (!IsInitialized()) { return false; }
 
-        const FMOD_RESULT result = Get().StudioSystem->setParameterByNameWithLabel(name.c_str(), label.c_str());
+        const FMOD_RESULT result = Get().mStudioSystem->setParameterByNameWithLabel(name.c_str(), label.c_str());
         return result == FMOD_OK;
     }
 
@@ -214,7 +214,7 @@ namespace ly
     {
         if (!IsInitialized()) { return false; }
 
-        const FMOD_RESULT result = Get().StudioSystem->setParameterByName(name.c_str(), value);
+        const FMOD_RESULT result = Get().mStudioSystem->setParameterByName(name.c_str(), value);
         return result == FMOD_OK;
     }
 

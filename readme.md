@@ -2,6 +2,8 @@
 
 A game project built with a custom C++ game engine, showcasing a CMake build system and use of specialized frameworks.
 
+[![Build And Test](https://github.com/horacv/Portfolio_LightYearsGame/actions/workflows/build-test.yml/badge.svg)](https://github.com/horacv/Portfolio_LightYearsGame/actions/workflows/build-test.yml)
+
 ![LightYearsCover.png](Images/LightYearsCover.png)
 
 ## Overview
@@ -38,6 +40,7 @@ The core engine module that provides:
 - Lua scripting support
 - Core game loop and systems
 - Asset management
+- **Tools**: Automation scripts for setting up external dependencies (FMOD and Lua)
 
 ### LightYearsGame
 The game implementation module that contains:
@@ -54,8 +57,29 @@ The game implementation module that contains:
 - **SFML**: 2.6.2 (Fetched by `LightYearsEngine/CMakeLists.txt`)
 - **Box2D**: 2.4.2 (Fetched by `LightYearsEngine/CMakeLists.txt`)
 - **sol3**: 3.3.1 (Fetched by `LightYearsEngine/CMakeLists.txt`)
-- **Lua**: 5.4.8 (Included in project)
-- **FMOD**: FMOD Studio API 2.03.11 (Included in project)
+- **Lua**: 5.4.8 (Download from https://www.lua.org/ftp/ or use the scripts here: [LightYearsEngine/tools/](LightYearsEngine/tools/readme.md))
+- **FMOD**: FMOD Studio API 2.03.11 (Download from https://www.fmod.com/download or use the scripts here: [LightYearsEngine/tools/](LightYearsEngine/tools/readme.md))
+
+#### Linux Dependencies for SFML
+
+If you are on Linux, you need to install the following dependencies for SFML:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y \
+  libxrandr-dev \
+  libxcursor-dev \
+  libxi-dev \
+  libudev-dev \
+  libfreetype-dev \
+  libflac-dev \
+  libvorbis-dev \
+  libgl1-mesa-dev \
+  libegl1-mesa-dev \
+  libfreetype-dev \
+  libopenal-dev \
+  xvfb
+```
 
 ### CMake build commands:
 
@@ -74,6 +98,7 @@ Portfolio_LightYearsGame/
 │   ├── include/           # Engine header files
 │   ├── libs/              # Additional libraries that can't be fetched (Lua & FMOD)
 │   ├── src/               # Engine source files
+│   ├── tools/             # Automation scripts for dependency setup
 │   └── CMakeLists.txt     # Engine build configuration
 ├── LightYearsGame/        # Game implementation module
 │   ├── include/           # Game header files
